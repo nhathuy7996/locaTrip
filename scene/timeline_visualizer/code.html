@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TripFlow | Timeline Visualizer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#ffffff",
+                      "on-secondary-fixed-variant": "#5b5b5b",
+                      "tertiary-fixed-dim": "#f0f1f1",
+                      "error-dim": "#b92902",
+                      "on-error": "#ffefec",
+                      "inverse-on-surface": "#9c9d9d",
+                      "on-tertiary": "#f2f3f3",
+                      "primary-dim": "#5e4e00",
+                      "surface-dim": "#d2d5d5",
+                      "primary-container": "#ffd709",
+                      "on-primary-container": "#5b4b00",
+                      "on-tertiary-fixed-variant": "#6c6d6e",
+                      "inverse-surface": "#0c0f0f",
+                      "primary-fixed-dim": "#efc900",
+                      "on-error-container": "#520c00",
+                      "background": "#f6f6f6",
+                      "on-background": "#2d2f2f",
+                      "on-tertiary-container": "#616263",
+                      "on-surface-variant": "#5a5c5c",
+                      "on-tertiary-fixed": "#4f5051",
+                      "on-secondary-container": "#525252",
+                      "tertiary-container": "#ffffff",
+                      "on-primary": "#fff2cd",
+                      "secondary": "#5b5b5b",
+                      "surface-tint": "#6c5a00",
+                      "tertiary": "#5a5c5c",
+                      "surface-container-high": "#e1e3e3",
+                      "secondary-container": "#e2e2e2",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-secondary": "#f3f3f3",
+                      "surface-variant": "#dbdddd",
+                      "on-surface": "#2d2f2f",
+                      "on-secondary-fixed": "#3f3f3f",
+                      "on-primary-fixed-variant": "#665500",
+                      "surface-container-highest": "#dbdddd",
+                      "secondary-fixed-dim": "#d4d4d4",
+                      "surface-bright": "#f6f6f6",
+                      "inverse-primary": "#ffd709",
+                      "surface-container": "#e7e8e8",
+                      "surface": "#f6f6f6",
+                      "primary": "#6c5a00",
+                      "secondary-dim": "#4f4f4f",
+                      "primary-fixed": "#ffd709",
+                      "on-primary-fixed": "#453900",
+                      "outline": "#757777",
+                      "tertiary-dim": "#4e5050",
+                      "error-container": "#f95630",
+                      "outline-variant": "#acadad",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f0f1f1",
+                      "error": "#b02500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Space Grotesk"],
+                      "body": ["Space Grotesk"],
+                      "label": ["Space Grotesk"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 w-full bg-white/80 backdrop-blur-xl border-b-4 border-[#2D2F2F] dark:border-white shadow-[4px_4px_0px_0px_rgba(45,47,47,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
+<div class="flex items-center gap-4">
+<button class="hover:translate-y-1 transition-all duration-100">
+<span class="material-symbols-outlined text-3xl font-bold">menu</span>
+</button>
+<h1 class="font-['Space_Grotesk'] uppercase tracking-tighter font-black italic text-3xl text-[#2D2F2F] dark:text-white">TRIPFLOW</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container border-4 border-on-surface px-4 py-1 font-bold shadow-[4px_4px_0px_0px_rgba(45,47,47,1)] hover:shadow-none hover:translate-y-1 transition-all">
+                TOKYO '24
+            </button>
+<div class="w-10 h-10 border-2 border-on-surface bg-surface-container-high rounded-full overflow-hidden">
+<img alt="User Avatar" data-alt="minimalist illustrated avatar of a traveler with glasses and a beanie on a plain background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvyW3IOg3lKsE0Hm-YD62VfMK_UyRzHdfYjGVCi3apR8qssm3LNu5diEeLtaRgXq5OCpZ3GRad44IPusBXY5x8OKmIKv_ANaVNwMFmHRjcg1IEDKj701f_z74-5vDYP1kg4VPzXIT-Jc8WEjfHm67E2K8p1BQ8uL4Dohq_iy5U7QWFXJwyU6j-OBF_gTIkOO2-z9oEobHCEpvmRtOAId4U6MCIKw_v6sqZUM4fwFC5i1CrHEo9oYk64W1VrPQSDUkgQzxQVLaLKz-f"/>
+</div>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 py-12">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+<div>
+<span class="bg-error-container text-on-surface border-2 border-on-surface px-3 py-1 font-black text-sm mb-4 inline-block">LIVE TIMELINE</span>
+<h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none italic">Day 03: Shibuya</h2>
+<p class="text-xl mt-4 font-bold opacity-70">WEDNESDAY, OCT 12 • 4 LOCALITIES PLANNED</p>
+</div>
+<div class="flex flex-wrap gap-4">
+<button class="flex items-center gap-2 bg-surface-container-lowest border-4 border-on-surface px-6 py-3 font-black text-lg shadow-[6px_6px_0px_0px_rgba(45,47,47,1)] hover:shadow-none hover:translate-y-1 transition-all">
+<span class="material-symbols-outlined">add_location</span>
+                    ADD DESTINATION
+                </button>
+<button class="flex items-center gap-2 bg-primary-container border-4 border-on-surface px-6 py-3 font-black text-lg shadow-[6px_6px_0px_0px_rgba(45,47,47,1)] hover:shadow-none hover:translate-y-1 transition-all">
+<span class="material-symbols-outlined">bolt</span>
+                    RE-OPTIMIZE
+                </button>
+</div>
+</div>
+<!-- Timeline Section -->
+<div class="grid grid-cols-1 md:grid-cols-[100px_1fr] gap-0 border-t-8 border-on-surface pt-12">
+<!-- Time Axis (Left) -->
+<div class="hidden md:flex flex-col gap-[100px] text-right pr-8 pt-4 font-black text-2xl opacity-40">
+<span>08:00</span>
+<span>10:00</span>
+<span>12:00</span>
+<span>14:00</span>
+<span>16:00</span>
+<span>18:00</span>
+<span>20:00</span>
+</div>
+<!-- Vertical Timeline Spine & Boxes -->
+<div class="relative pl-12 md:pl-0 border-l-8 border-on-surface md:border-l-0">
+<!-- Spine for Mobile -->
+<div class="absolute left-[-8px] top-0 bottom-0 w-2 bg-on-surface md:hidden"></div>
+<!-- Timeline Grid (Visual Guide Lines) -->
+<div class="absolute inset-0 flex flex-col pointer-events-none opacity-10">
+<div class="h-[100px] border-b-2 border-dashed border-on-surface"></div>
+<div class="h-[100px] border-b-2 border-dashed border-on-surface"></div>
+<div class="h-[100px] border-b-2 border-dashed border-on-surface"></div>
+<div class="h-[100px] border-b-2 border-dashed border-on-surface"></div>
+<div class="h-[100px] border-b-2 border-dashed border-on-surface"></div>
+</div>
+<!-- Locality A -->
+<div class="relative mb-8 group">
+<div class="bg-surface-container-lowest border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(45,47,47,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-on-surface text-white w-10 h-10 flex items-center justify-center font-black text-xl italic">A</span>
+<h3 class="text-3xl font-black uppercase italic tracking-tighter">Tsukiji Outer Market</h3>
+</div>
+<span class="font-black text-xl bg-primary-container px-3 py-1 border-2 border-on-surface">08:00 - 10:30 (2.5h)</span>
+</div>
+<p class="font-bold text-lg mb-4">Early morning sushi and street food exploration.</p>
+<div class="flex gap-4">
+<span class="flex items-center gap-1 font-black text-xs uppercase opacity-60"><span class="material-symbols-outlined text-sm">restaurant</span> DINING</span>
+<span class="flex items-center gap-1 font-black text-xs uppercase opacity-60"><span class="material-symbols-outlined text-sm">attach_money</span> $$$</span>
+</div>
+<!-- Edit Handles -->
+<div class="absolute -bottom-2 -right-2 bg-on-surface text-white p-1 flex gap-2 border-2 border-white cursor-ns-resize shadow-lg">
+<span class="material-symbols-outlined text-lg">drag_handle</span>
+</div>
+</div>
+<!-- Connector Line -->
+<div class="h-12 w-2 bg-on-surface mx-auto md:ml-12"></div>
+</div>
+<!-- Locality B -->
+<div class="relative mb-8 group">
+<div class="bg-[#B0FF8A] border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(45,47,47,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-on-surface text-white w-10 h-10 flex items-center justify-center font-black text-xl italic">B</span>
+<h3 class="text-3xl font-black uppercase italic tracking-tighter">TeamLab Borderless</h3>
+</div>
+<span class="font-black text-xl bg-white px-3 py-1 border-2 border-on-surface">11:15 - 14:15 (3.0h)</span>
+</div>
+<div class="flex gap-4 items-center mb-4">
+<div class="w-16 h-16 border-4 border-on-surface shrink-0 overflow-hidden">
+<img alt="teamlab" data-alt="immersive digital art installation with colorful hanging lights and mirrored reflections in a dark room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0MSQTXLG5nEzQxCNWkwcPUjLHzUryFwB8TRjgttGjb13jch_HV1IrYeoO37RW-GbK2qRZwbz2wX2X6peABO_E7SIukP1WC1HkR_ccmj-YcG-rQgn01dOjN0TuKrtKoFCQvUm3sBCOF2z5Or6jT8RbU0HAzZurgmjaIN_nGr_ROeQI_SzMvbqdJo5cnSd-jlqsWvVgEDOktYJH1F9I4DYiFNa8_PLBQBtT0Y4php9Ddd1fwiX0C1obSYOHo7jzivHpJwML6UXR2OlO"/>
+</div>
+<p class="font-bold text-lg">Digital art museum. Book tickets in advance!</p>
+</div>
+<!-- Impact Warning -->
+<div class="flex items-center gap-2 text-error font-black text-sm italic">
+<span class="material-symbols-outlined">warning</span>
+                            EXTENDED DURATION PUSHES SUBSEQUENT ACTIVITIES BY 15 MIN
+                        </div>
+<!-- Edit Handles -->
+<div class="absolute -bottom-2 -right-2 bg-on-surface text-white p-1 flex gap-2 border-2 border-white cursor-ns-resize shadow-lg">
+<span class="material-symbols-outlined text-lg">drag_handle</span>
+</div>
+</div>
+<!-- Connector Line with Transit Info -->
+<div class="h-16 w-2 bg-on-surface mx-auto md:ml-12 relative">
+<div class="absolute left-6 top-1/2 -translate-y-1/2 bg-surface-container border-2 border-on-surface px-4 py-1 flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">train</span>
+<span class="font-black uppercase text-xs">Yurikamome Line • 45m</span>
+</div>
+</div>
+</div>
+<!-- Locality C -->
+<div class="relative group">
+<div class="bg-primary-container border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(45,47,47,1)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none transition-all">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+<div class="flex items-center gap-3">
+<span class="bg-on-surface text-white w-10 h-10 flex items-center justify-center font-black text-xl italic">C</span>
+<h3 class="text-3xl font-black uppercase italic tracking-tighter">Shibuya Crossing &amp; Sunset</h3>
+</div>
+<span class="font-black text-xl bg-white px-3 py-1 border-2 border-on-surface">15:00 - 18:30 (3.5h)</span>
+</div>
+<p class="font-bold text-lg mb-4">Iconic scramble crossing and rooftop observatory at Shibuya Sky.</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-on-surface text-white px-3 py-1 text-xs font-black uppercase">MUST SEE</span>
+<span class="bg-on-surface text-white px-3 py-1 text-xs font-black uppercase">GOLDEN HOUR</span>
+</div>
+<!-- Edit Handles -->
+<div class="absolute -bottom-2 -right-2 bg-on-surface text-white p-1 flex gap-2 border-2 border-white cursor-ns-resize shadow-lg">
+<span class="material-symbols-outlined text-lg">drag_handle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Side Map Preview (Asymmetric Layout Element) -->
+<div class="fixed right-12 bottom-32 hidden xl:block w-72">
+<div class="bg-white border-4 border-on-surface p-4 shadow-[12px_12px_0px_0px_rgba(45,47,47,1)]">
+<h4 class="font-black uppercase italic mb-3 border-b-2 border-on-surface pb-1">Route View</h4>
+<div class="aspect-square bg-surface-container relative overflow-hidden border-2 border-on-surface">
+<img alt="map" class="w-full h-full object-cover" data-alt="stylized map showing markers for localities in Tokyo with bold lines connecting them" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsPhZKhFTw6H9NYx-1GigL5RxXCUiwyvf4KM7xlfDZvqf6nswKw88ZEGaBEXD0lAzLH2or7CgO70RfI47NrfLoc7MZ7jykW-Atsd2Cu0cOCs819cQvJTS75HZ7JOPqRLxR1uXtcRAb8jiD8Flx7Z9TwhYpOJkWE7-xc90Xqqk_pgy9Xrg4B4lWBFjEadWEhnIF-_mZkdx0p4ASHPnhG8kHLy_Yy8imcn3waFuCeLVH38DWmmTHi8lY9492KaJa1usvJRlbaN1_WDBa"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+</div>
+<p class="font-bold text-xs mt-3 uppercase tracking-widest leading-tight">Total Distance: 12.4km<br/>Transit Cost: ¥850</p>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-t-4 border-[#2D2F2F] dark:border-white">
+<div class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors p-2 cursor-pointer">
+<span class="material-symbols-outlined text-2xl" data-icon="explore">explore</span>
+<span class="font-['Space_Grotesk'] font-bold text-xs uppercase mt-1">Trips</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#FFD700] text-[#2D2F2F] border-2 border-[#2D2F2F] rounded-full px-4 py-1 cursor-pointer">
+<span class="material-symbols-outlined text-2xl" data-icon="timeline">timeline</span>
+<span class="font-['Space_Grotesk'] font-bold text-xs uppercase mt-1">Timeline</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors p-2 cursor-pointer">
+<span class="material-symbols-outlined text-2xl" data-icon="payments">payments</span>
+<span class="font-['Space_Grotesk'] font-bold text-xs uppercase mt-1">Expenses</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors p-2 cursor-pointer">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="font-['Space_Grotesk'] font-bold text-xs uppercase mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

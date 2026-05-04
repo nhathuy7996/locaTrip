@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffffff",
+                    "on-secondary-fixed-variant": "#5b5b5b",
+                    "tertiary-fixed-dim": "#f0f1f1",
+                    "error-dim": "#b92902",
+                    "on-error": "#ffefec",
+                    "inverse-on-surface": "#9c9d9d",
+                    "on-tertiary": "#f2f3f3",
+                    "primary-dim": "#5e4e00",
+                    "surface-dim": "#d2d5d5",
+                    "primary-container": "#ffd709",
+                    "on-primary-container": "#5b4b00",
+                    "on-tertiary-fixed-variant": "#6c6d6e",
+                    "inverse-surface": "#0c0f0f",
+                    "primary-fixed-dim": "#efc900",
+                    "on-error-container": "#520c00",
+                    "background": "#f6f6f6",
+                    "on-background": "#2d2f2f",
+                    "on-tertiary-container": "#616263",
+                    "on-surface-variant": "#5a5c5c",
+                    "on-tertiary-fixed": "#4f5051",
+                    "on-secondary-container": "#525252",
+                    "tertiary-container": "#ffffff",
+                    "on-primary": "#fff2cd",
+                    "secondary": "#5b5b5b",
+                    "surface-tint": "#6c5a00",
+                    "tertiary": "#5a5c5c",
+                    "surface-container-high": "#e1e3e3",
+                    "secondary-container": "#e2e2e2",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-secondary": "#f3f3f3",
+                    "surface-variant": "#dbdddd",
+                    "on-surface": "#2d2f2f",
+                    "on-secondary-fixed": "#3f3f3f",
+                    "on-primary-fixed-variant": "#665500",
+                    "surface-container-highest": "#dbdddd",
+                    "secondary-fixed-dim": "#d4d4d4",
+                    "surface-bright": "#f6f6f6",
+                    "inverse-primary": "#ffd709",
+                    "surface-container": "#e7e8e8",
+                    "surface": "#f6f6f6",
+                    "primary": "#6c5a00",
+                    "secondary-dim": "#4f4f4f",
+                    "primary-fixed": "#ffd709",
+                    "on-primary-fixed": "#453900",
+                    "outline": "#757777",
+                    "tertiary-dim": "#4e5050",
+                    "error-container": "#f95630",
+                    "outline-variant": "#acadad",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f0f1f1",
+                    "error": "#b02500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Space Grotesk"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar (From JSON) -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 w-full bg-white/80 backdrop-blur-xl border-b-4 border-[#2D2F2F] dark:border-white shadow-[4px_4px_0px_0px_rgba(45,47,47,1)]">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-background text-2xl font-bold">arrow_back</button>
+<span class="text-3xl font-black italic tracking-tighter text-[#2D2F2F] dark:text-white uppercase font-['Space_Grotesk']">TRIPFLOW</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container border-2 border-on-surface rounded-full flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar of a smiling man with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC90XQFi9tP4u07AxSnffnRy-_cKMOLN8nKmnSPkFKhyh9IxScvSV9-gob9v6OM0OLYVKidirl0XIhz0l7lcXgj9JxedIVLrjxP8m1V8eWCIvTnGOLHMOQOUri6LkeKwBFFOH9XoKJP8LJqmimUeganeYHpz22hAKfBt0x31xO8F53IsUVeUKZqOqLsOyo1y1a80xCe6ZHB5LYPWqy6FfLvWIoQhJ13uTLEkmpS3YBfHOCryaSoFr2K6Q5t7R3nH8s5ZRKNcRDsvCrI"/>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto p-6 space-y-8">
+<!-- Hero Section: Destination Detail -->
+<section class="relative group">
+<div class="w-full aspect-[16/7] bg-surface-container-highest border-4 border-on-surface overflow-hidden shadow-[8px_8px_0px_0px_rgba(45,47,47,1)]">
+<img class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-500" data-alt="Cinematic wide shot of the Eiffel Tower in Paris at twilight with soft street lights and deep blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjUE5RLQQUDo5e-QE0z50FlHVJIe6g9cc7TivCSMFKVzeQnGrjH_IrR3g0nE_zbDL9RZA2uRVrcSsJJNYykmhqt8Pc0JaBXcP2zxsVAjUaqO3DItr4xiAdNEYdbjtywAYn_egnbJDfODZDrkDnEKnvuDH_eraqyExa02JzeJcaoQrT7jFKh3SEHdX-APlzywKqd5uG6rmzjfXtWADT4pPk2kW2PwH77WtfiyxCMhh1jTJaewqpVenHrbOTN7CzD-9qEzqmo1g2yZtU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent"></div>
+</div>
+<div class="absolute -bottom-6 left-6 right-6">
+<h1 class="text-5xl md:text-7xl font-black text-primary-container uppercase tracking-tighter leading-none [text-shadow:4px_4px_0px_#2D2F2F]">
+                    PARIS, FRANCE
+                </h1>
+<div class="mt-2 inline-flex items-center gap-2 bg-on-surface text-surface py-1 px-4 border-2 border-primary-container font-bold uppercase text-sm">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                    OCT 12 - OCT 18
+                </div>
+</div>
+</section>
+<!-- Spacer for the floating title -->
+<div class="h-8"></div>
+<!-- Middle Section: Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Notes Area -->
+<div class="md:col-span-7 flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-black uppercase tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">sticky_note</span>
+                        Destination Notes
+                    </h2>
+</div>
+<div class="relative bg-surface-container-lowest border-4 border-primary-container p-6 shadow-[6px_6px_0px_0px_rgba(255,215,9,1)] min-h-[300px]">
+<textarea class="w-full h-full min-h-[250px] bg-transparent border-none focus:ring-0 font-body text-lg leading-relaxed resize-none p-0" placeholder="Start typing your adventure plans here..."></textarea>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold border border-on-surface uppercase tracking-widest">Autosaved</span>
+</div>
+</div>
+</div>
+<!-- Checklist & Stats -->
+<div class="md:col-span-5 flex flex-col space-y-6">
+<!-- Things to do Checklist -->
+<div class="bg-surface-container-low border-4 border-on-surface p-6 shadow-[6px_6px_0px_0px_rgba(45,47,47,1)]">
+<h2 class="text-xl font-black uppercase tracking-tight mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">checklist</span>
+                        Checklist
+                    </h2>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 group cursor-pointer">
+<div class="w-6 h-6 border-2 border-on-surface bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="font-bold line-through opacity-50">Visit Louvre Museum</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<div class="w-6 h-6 border-2 border-on-surface bg-surface-container-lowest flex items-center justify-center"></div>
+<span class="font-bold">Macarons at Ladurée</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<div class="w-6 h-6 border-2 border-on-surface bg-surface-container-lowest flex items-center justify-center"></div>
+<span class="font-bold">Seine River Night Cruise</span>
+</li>
+<li class="flex items-center gap-3 group cursor-pointer">
+<div class="w-6 h-6 border-2 border-on-surface bg-surface-container-lowest flex items-center justify-center"></div>
+<span class="font-bold">Climb Arc de Triomphe</span>
+</li>
+</ul>
+<button class="mt-6 w-full py-2 bg-on-surface text-surface font-black uppercase text-sm border-2 border-on-surface hover:bg-primary-container hover:text-on-surface transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Add Item
+                    </button>
+</div>
+<!-- Weather Status Badge (Design System) -->
+<div class="bg-error-container border-4 border-on-surface p-4 shadow-[4px_4px_0px_0px_rgba(45,47,47,1)] flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<div>
+<div class="font-black uppercase text-xs">Current Weather</div>
+<div class="text-2xl font-black">14°C Light Rain</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Photo Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-2xl font-black uppercase tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined">photo_library</span>
+                    Gallery
+                </h2>
+<!-- Add Photo Button (Primary Style) -->
+<button class="bg-primary-container text-on-primary-container border-4 border-on-surface px-6 py-2 font-black uppercase flex items-center gap-2 shadow-[4px_4px_0px_0px_rgba(45,47,47,1)] hover:translate-y-1 hover:shadow-none transition-all duration-100">
+<span class="material-symbols-outlined">add_a_photo</span>
+                    Add Photo
+                </button>
+</div>
+<!-- Dynamic Grid of Photos -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square bg-surface-container border-2 border-on-surface overflow-hidden shadow-[4px_4px_0px_0px_rgba(45,47,47,1)]">
+<img class="w-full h-full object-cover" data-alt="Vertical narrow street in Montmartre Paris with stone buildings and cafe chairs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd_Lf6rTWRMsk8nZjCLhF9AT1BjJRwDf9Wq7H6Jk2zSrnqrDyxMQBq6ZLUdLgdvFRZpdAr3Db1HBUMbrxNjU5l4hiAiEKh3mqC80qPcEwcCKfgzmxTgslBOPXr7sRgGqcyCth7CsJdvyssJwRfmlUH26lr4uCmZIZZI_Gs-8mH7-j-5FdMZLX-7FfnBINkzxaSKxZm8hbDQ0bLczCyKiXGhE66F4j2BowV_ltArqm2ckMuABhkkk65sAqX961xW09aDW8VKrEY-7Hr"/>
+</div>
+<div class="aspect-square bg-surface-container border-2 border-on-surface overflow-hidden shadow-[4px_4px_0px_0px_rgba(45,47,47,1)]">
+<img class="w-full h-full object-cover" data-alt="Detail of French architecture with ornate balconies and classic Parisian windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAJMuOgoVWt_hCTwOv0INi1hnU79rGCkTXjkc6Q-GP1oxa31bjrGWSe3KIO31YDe7PpoH-iyLO9xdm3XHUIe4kLhC_SLpOZR9sOHUVQEpyqDBNUnsajpA-I7QlYb_sUX8__-2oLu6Lcu86GxLqDctww5MO4CV3CLe03ZbWLhsjoq2TwR6mJPPVbiETViTAtguXPKrQq1-lfbZBXDx5R-xvgVMVk9CrhA2facNr8zurc9-UDxvDtSFcU02dAFG6V0iWYEy3OGu3UgNw"/>
+</div>
+<div class="aspect-square bg-surface-container border-2 border-on-surface overflow-hidden shadow-[4px_4px_0px_0px_rgba(45,47,47,1)]">
+<img class="w-full h-full object-cover" data-alt="Warm interior of a classic French boulangerie with rows of golden baguettes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2-ydPuaP5s2QB_xBbLm_DrGn_bKLoxV5RyjeuKBYOnOcwcqxQsBx7fKFa-kvpOKnudOLyxWJMxGKrZMhmWhXAx2MRQxS35EENngHiBlVO77SWtRKg3TbrsdLCkev0X0zCQNdbyO-SpDcA-2Qq-3iK7nCX34Akvv-e-0bM8Y-_CNiNj7_mBxM3G6m7dQYhGeHRzqOubhO9WOIW7aIB0XKCk3yYzxlY46iRFIGbGRb9QuegW9xG9zeAd8pChlZdAI2KiqEX6bJW_5s-"/>
+</div>
+<div class="aspect-square bg-surface-container-low border-2 border-dashed border-on-surface flex flex-col items-center justify-center opacity-40 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-4xl">add_circle</span>
+<span class="text-[10px] font-black uppercase">Upload</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (From JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 backdrop-blur-md bg-white/80 dark:bg-gray-950/80 border-t-4 border-[#2D2F2F] dark:border-white">
+<!-- Active Tab: Trips -->
+<a class="flex flex-col items-center justify-center bg-[#FFD700] text-[#2D2F2F] border-2 border-[#2D2F2F] rounded-full px-6 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Trips</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Timeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2D2F2F] dark:text-white opacity-70 hover:bg-[#FFD700] hover:text-[#2D2F2F] transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+</body></html>
